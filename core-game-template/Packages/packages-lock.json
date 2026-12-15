@@ -5,14 +5,35 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "06067cd4c83e372310d6f79d1c625f6870ff7a2a"
+      "hash": "a77a1b4a89824fb6df293099de3060daf2a432c1"
+    },
+    "com.emreemiroglu.abilitysystem": {
+      "version": "https://github.com/Emre-Emiroglu/AbilitySystem.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "1f457ae025dacb95688fc6cb9a43d94938695192"
+    },
+    "com.emreemiroglu.designpatterns": {
+      "version": "https://github.com/Emre-Emiroglu/DesignPatterns.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "53aa92c9c6ad13f750aabe2ad798316a155c14e9"
+    },
+    "com.emreemiroglu.helpers": {
+      "version": "https://github.com/Emre-Emiroglu/Helpers.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "2598f7e3c5dca88dc1b3fd2d74c6faf706fc167a"
     },
     "com.emreemiroglu.modelviewmediatorcontroller": {
       "version": "https://github.com/Emre-Emiroglu/ModelViewMediatorController.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "fc1d8c1be09170e4fb69fc7886ba8ae2f4ed7695"
+      "hash": "2ffab201d7209c0f40fae3f39bc86d5d0cb6dab0"
     },
     "com.emreemiroglu.persistentdata": {
       "version": "https://github.com/Emre-Emiroglu/PersistentData.git",
@@ -21,43 +42,74 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       },
-      "hash": "e0f89433d815fbd0bd51008b9272ba43d5d5b2a3"
+      "hash": "8385663383613c320f5c8e8f2ee6f3e3dbb24a06"
     },
     "com.emreemiroglu.pool": {
       "version": "https://github.com/Emre-Emiroglu/Pool.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "d357be1ab798c86b379d0fa4ae78ca3318512c9d"
+      "hash": "5087b913d764cdca3960f2ffd1f7e399b06cc44a"
+    },
+    "com.emreemiroglu.prodebug": {
+      "version": "https://github.com/Emre-Emiroglu/ProDebug.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "acb7efcf449758d41401a9973fb493393bda4611"
     },
     "com.emreemiroglu.signalbus": {
       "version": "https://github.com/Emre-Emiroglu/SignalBus.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "b7b1e153555ebac58cf505055381f0a53094b609"
+      "hash": "53494df9765ed75f5bc856f28ea29c5ce7a353d1"
+    },
+    "com.emreemiroglu.skillsystem": {
+      "version": "https://github.com/Emre-Emiroglu/SkillSystem.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "84b0e38fbba68c6f2002d207c24c08c6def50de8"
+    },
+    "com.emreemiroglu.taskmanagement": {
+      "version": "https://github.com/Emre-Emiroglu/TaskManagement.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "95d34048e4ad63322d115f7dae9b88ab6c9621e2"
+    },
+    "com.emreemiroglu.topdowncharactercontroller": {
+      "version": "https://github.com/Emre-Emiroglu/TopDownCharacterController.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.inputsystem": "1.19.0",
+        "com.emreemiroglu.modelviewmediatorcontroller": "1.0.0"
+      },
+      "hash": "429ffe9b120081341e675ced8620f18d9cdeb9e0"
     },
     "com.emreemiroglu.utilities": {
       "version": "https://github.com/Emre-Emiroglu/Utilities.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "a3e0bc4667b092f2352dc74dc06f6e3968439677"
+      "hash": "d16214b774a93fbdbadb7565efa8962305cfc5b0"
     },
     "com.kyrylokuzyk.primetween": {
-      "version": "file:../Assets/Plugins/PrimeTween/internal/com.kyrylokuzyk.primetween.tgz",
+      "version": "file:../Packages/com.kyrylokuzyk.primetween.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {}
     },
     "com.unity.ext.nunit": {
-      "version": "2.0.5",
+      "version": "2.1.1",
       "depth": 1,
       "source": "builtin",
       "dependencies": {}
     },
     "com.unity.ide.rider": {
-      "version": "3.0.39",
+      "version": "3.0.40",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -65,25 +117,53 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.unity.nuget.newtonsoft-json": {
-      "version": "3.2.1",
+    "com.unity.inputsystem": {
+      "version": "6.7.0",
+      "depth": 1,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.unity.nuget.mono-cecil": {
+      "version": "1.11.6",
       "depth": 1,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.pipeline": {
+      "version": "1.1.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.test-framework": "1.1.33",
+        "com.unity.nuget.mono-cecil": "1.11.6",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.screencapture": "1.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.test-framework": {
-      "version": "1.6.0",
+      "version": "1.9.0",
       "depth": 0,
       "source": "builtin",
       "dependencies": {
-        "com.unity.ext.nunit": "2.0.3",
-        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.ext.nunit": "2.1.0",
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
     "com.unity.ugui": {
-      "version": "2.0.0",
+      "version": "2.7.0",
       "depth": 0,
       "source": "builtin",
       "dependencies": {
@@ -92,17 +172,25 @@
       }
     },
     "jp.hadashikick.vcontainer": {
-      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.16.8",
+      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "5e6f5cc14b6dc8b94251bf6c0d6c37025a6ecf77"
+      "hash": "5401e5a7ebc4980a2b82141ffc26391a6547edd7"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
       "source": "builtin",
       "dependencies": {}
+    },
+    "com.unity.modules.adaptiveperformance": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.subsystems": "1.0.0"
+      }
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",
@@ -114,7 +202,9 @@
       "version": "1.0.0",
       "depth": 0,
       "source": "builtin",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.modules.jsonserialize": "1.0.0"
+      }
     },
     "com.unity.modules.animation": {
       "version": "1.0.0",
@@ -175,6 +265,18 @@
       "source": "builtin",
       "dependencies": {}
     },
+    "com.unity.modules.localizationruntime": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.smartstrings": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.audio": "1.0.0"
+      }
+    },
     "com.unity.modules.particlesystem": {
       "version": "1.0.0",
       "depth": 0,
@@ -191,6 +293,14 @@
       "version": "1.0.0",
       "depth": 0,
       "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.physicscore2d": "1.0.0"
+      }
+    },
+    "com.unity.modules.physicscore2d": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
       "dependencies": {}
     },
     "com.unity.modules.screencapture": {
@@ -199,6 +309,22 @@
       "source": "builtin",
       "dependencies": {
         "com.unity.modules.imageconversion": "1.0.0"
+      }
+    },
+    "com.unity.modules.smartstrings": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.unity.modules.spritemask": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.tilemap": "1.0.0"
       }
     },
     "com.unity.modules.subsystems": {
@@ -224,12 +350,26 @@
         "com.unity.modules.terrain": "1.0.0"
       }
     },
+    "com.unity.modules.tetgen": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {}
+    },
     "com.unity.modules.tilemap": {
       "version": "1.0.0",
       "depth": 0,
       "source": "builtin",
       "dependencies": {
         "com.unity.modules.physics2d": "1.0.0"
+      }
+    },
+    "com.unity.modules.timelinefoundation": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
     "com.unity.modules.ui": {
@@ -247,7 +387,9 @@
         "com.unity.modules.imgui": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.modules.hierarchycore": "1.0.0",
-        "com.unity.modules.physics": "1.0.0"
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.animation": "1.0.0",
+        "com.unity.modules.accessibility": "1.0.0"
       }
     },
     "com.unity.modules.umbra": {
@@ -311,6 +453,15 @@
         "com.unity.modules.imageconversion": "1.0.0"
       }
     },
+    "com.unity.modules.vectorgraphics": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0"
+      }
+    },
     "com.unity.modules.vehicles": {
       "version": "1.0.0",
       "depth": 0,
@@ -327,16 +478,6 @@
         "com.unity.modules.audio": "1.0.0",
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0"
-      }
-    },
-    "com.unity.modules.vr": {
-      "version": "1.0.0",
-      "depth": 0,
-      "source": "builtin",
-      "dependencies": {
-        "com.unity.modules.jsonserialize": "1.0.0",
-        "com.unity.modules.physics": "1.0.0",
-        "com.unity.modules.xr": "1.0.0"
       }
     },
     "com.unity.modules.wind": {

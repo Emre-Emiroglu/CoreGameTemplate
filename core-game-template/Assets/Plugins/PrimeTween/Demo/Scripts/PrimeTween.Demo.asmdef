@@ -30,19 +30,29 @@
             "define": "PRIME_TWEEN_INSTALLED"
         },
         {
-            "name": "com.unity.textmeshpro",
-            "expression": "1.0.0",
-            "define": "TEXT_MESH_PRO_INSTALLED"
-        },
-        {
             "name": "com.unity.inputsystem",
             "expression": "1.0.0",
             "define": "INPUT_SYSTEM_INSTALLED"
         },
         {
+            "name": "com.unity.textmeshpro",
+            "expression": "1.0.0",
+            "define": "TEXT_MESH_PRO_INSTALLED"
+        },
+        {
             "name": "com.unity.ugui",
             "expression": "2.0.0",
             "define": "TEXT_MESH_PRO_INSTALLED"
+        },
+        {
+          "name": "com.kyrylokuzyk.primetween",
+          "expression": "[1.5.3-pro]",
+          "define": "PRIME_TWEEN_PRO"
+        },
+        {
+          "name": "com.kyrylokuzyk.primetween",
+          "expression": "[1.5.3-text]",
+          "define": "PRIME_TWEEN_TEXT"
         }
     ],
     "noEngineReferences": false

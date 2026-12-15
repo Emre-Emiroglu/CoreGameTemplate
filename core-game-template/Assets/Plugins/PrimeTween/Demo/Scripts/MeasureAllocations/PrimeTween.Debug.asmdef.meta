@@ -9,6 +9,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 252960
   packageName: "PrimeTween \xB7 High-Performance Animations and Sequences"
-  packageVersion: 1.3.7
+  packageVersion: 1.5.2
   assetPath: Assets/Plugins/PrimeTween/Demo/Scripts/MeasureAllocations/PrimeTween.Debug.asmdef
-  uploadId: 837278
+  uploadId: 1052832
