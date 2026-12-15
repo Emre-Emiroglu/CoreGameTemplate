@@ -12,14 +12,14 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "1f457ae025dacb95688fc6cb9a43d94938695192"
+      "hash": "2591665caf75abd95f51406ba2ee28f0adf0efdf"
     },
     "com.emreemiroglu.designpatterns": {
       "version": "https://github.com/Emre-Emiroglu/DesignPatterns.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "53aa92c9c6ad13f750aabe2ad798316a155c14e9"
+      "hash": "4cee29568ad78f6d7fb5ca7f461485061ed9a79b"
     },
     "com.emreemiroglu.helpers": {
       "version": "https://github.com/Emre-Emiroglu/Helpers.git",
@@ -70,7 +70,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "84b0e38fbba68c6f2002d207c24c08c6def50de8"
+      "hash": "e60439072fc09f6b6f7f330f32c2c0ad12085722"
     },
     "com.emreemiroglu.taskmanagement": {
       "version": "https://github.com/Emre-Emiroglu/TaskManagement.git",
@@ -87,7 +87,7 @@
         "com.unity.inputsystem": "1.19.0",
         "com.emreemiroglu.modelviewmediatorcontroller": "1.0.0"
       },
-      "hash": "429ffe9b120081341e675ced8620f18d9cdeb9e0"
+      "hash": "4240a32321e252845c0925680d5e601fa7f901e1"
     },
     "com.emreemiroglu.utilities": {
       "version": "https://github.com/Emre-Emiroglu/Utilities.git",

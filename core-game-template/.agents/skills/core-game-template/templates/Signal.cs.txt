@@ -1,0 +1,12 @@
+// Append to Signals/{Area}/{Area}Signals.cs (namespace CoreGameTemplate.Runtime.Signals.{Area}).
+// Signals without data: public readonly struct {Signal} { }
+    public readonly struct {Signal}
+    {
+        #region Properities
+        public int Value { get; }
+        #endregion
+
+        #region Constructor
+        public {Signal}(int value) => Value = value;
+        #endregion
+    }

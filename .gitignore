@@ -73,3 +73,10 @@ crashlytics-build.properties
 /core-game-template/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
 /core-game-template/.idea
+
+# Package agent skills copied by .claude/skills/core-game-template/scripts/sync-package-skills.sh
+# (they live in each package's Skills~ folder; re-run the script instead of committing copies)
+/core-game-template/.claude/skills/unity-*/
+/core-game-template/.agents/skills/unity-*/
+!/core-game-template/.claude/skills/unity-cli/
+!/core-game-template/.agents/skills/unity-cli/

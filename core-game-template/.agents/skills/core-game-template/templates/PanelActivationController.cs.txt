@@ -1,0 +1,26 @@
+using CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area};
+using CoreGameTemplate.Runtime.Enums.CrossScene;
+using CoreGameTemplate.Runtime.Models.{Area};
+using CoreGameTemplate.Runtime.Utilities.Extensions;
+using CoreGameTemplate.Runtime.Views.{Area};
+using ModelViewMediatorController.Runtime;
+
+namespace CoreGameTemplate.Runtime.Controllers.{Area}
+{
+    public sealed class {Panel}PanelActivationController : Controller<{Model}, {Settings}, {Panel}PanelView>
+    {
+        #region Constructor
+        public {Panel}PanelActivationController({Model} model, {Panel}PanelView view) : base(model, view) { }
+        #endregion
+
+        #region Executes
+        /// <param name="parameters">[0] UIPanelTypes: the panel that should be visible.</param>
+        public override void Execute(params object[] parameters)
+        {
+            UIPanelTypes uiPanelType = (UIPanelTypes) parameters[0];
+
+            View.UIPanelVo.CanvasGroup.ChangeUIPanelCanvasGroupActivation(uiPanelType == View.UIPanelVo.UIPanelType);
+        }
+        #endregion
+    }
+}

@@ -6,7 +6,7 @@ CoreGameTemplate provides a robust foundation for mobile game projects, offering
 ## 🚀 Getting Started
 
 ### 🛠️ Prerequisites
-* Unity Editor 6000.2.6f2 or a compatible version.
+* Unity Editor 6000.7.0f1 or a compatible version.
 * Basic understanding of C# and Unity development.
 
 ### 📦 Installation
@@ -14,13 +14,26 @@ CoreGameTemplate provides a robust foundation for mobile game projects, offering
 ```bash
   git clone https://github.com/Emre-Emiroglu/CoreGameTemplate.git
 ```
-2. Open the project in Unity.
-3. Explore the example scenes to understand the architecture.
+2. Open the `core-game-template` folder in Unity (Unity Hub → *Add project from disk*). The Package Manager resolves the git dependencies on first open.
+3. Press Play in any scene: `StartupSceneLoader` starts from `Bootstrap` (build index 0) → `MainMenu` → `Game`.
+4. Explore the example scenes to understand the architecture.
 
 ### 🗂️ Project Structure
-* `Assets/Scripts/Runtime`: Contains all runtime code.
-* `Assets/Scripts/Editor`: Contains editor tools and utilities.
-* `Assets/Scenes`: Contains example scenes demonstrating the template's capabilities.
+The Unity project lives in `core-game-template/`:
+* `Assets/Scripts/Runtime` (`CoreGameTemplate.Runtime`): all runtime code, split into `Scopes`, `Signals`, `Handlers`, `Models`, `Views` (views + mediators), `Controllers`, `Data` (settings ScriptableObjects and persistent value objects), `Enums` and `Utilities`, each with `Application` / `Bootstrap` / `CrossScene` / `MainMenu` / `Game` sub-folders.
+* `Assets/Scripts/Editor` (`CoreGameTemplate.Editor`): editor tools (`StartupSceneLoader`).
+* `Assets/Scenes`: `Bootstrap` (0), `MainMenu` (1), `Game` (2) — the order must match the `SceneID` enum.
+* `Assets/ScriptableObjects`: settings assets, `VContainerSettings` (root scope) and `PoolConfig`.
+* `Assets/Prefabs`: canvases, panels, the `CurrencyView` / `SettingsView` widgets and the `---ProjectScopes---` root scope prefab.
+* `.claude/skills` (mirrored in `.agents/skills`): AI agent skills (see [Using with AI assistants](#-using-with-ai-assistants-claude-skill)).
+
+### 🧭 Scope Hierarchy
+```
+ApplicationScope   (---ProjectScopes--- prefab, root scope, lives for the whole app)
+└─ CrossSceneScope (same prefab: audio, settings, currency, level, scene loading)
+   ├─ BootstrapScope / MainMenuScope / GameScope  (one per scene, ---SceneScopes--- object)
+   └─ CurrencyScope / SettingsScope               (widget prefabs nested in the panels)
+```
 
 ## ✨ Key Features
 
@@ -56,16 +69,55 @@ CoreGameTemplate provides a robust foundation for mobile game projects, offering
 * **Serialized Dictionary Support**: [AYellowpaper-SerializedDictionary](https://github.com/ayellowpaper/SerializedDictionary) for editor-friendly dictionary serialization.
 
 ## 🔗 Dependencies
-This template uses several powerful packages:
+This template uses several powerful packages (all installed through `Packages/manifest.json`):
 * **[ModelViewMediatorController](https://github.com/Emre-Emiroglu/ModelViewMediatorController)**: MVC architecture implementation.
 * **[PersistentData](https://github.com/Emre-Emiroglu/PersistentData)**: Data persistence solution.
 * **[Pool](https://github.com/Emre-Emiroglu/Pool)**: Object pooling system.
 * **[SignalBus](https://github.com/Emre-Emiroglu/SignalBus)**: Signal system for decoupled communication.
 * **[Utilities](https://github.com/Emre-Emiroglu/Utilities)**: General utilities for game development.
+* **[AbilitySystem](https://github.com/Emre-Emiroglu/AbilitySystem)**: Data-driven abilities with context and ticking support.
+* **[SkillSystem](https://github.com/Emre-Emiroglu/SkillSystem)**: Unlockable skills and skill trees.
+* **[TopDownCharacterController](https://github.com/Emre-Emiroglu/TopDownCharacterController)**: Modular top-down character controller (Input System).
+* **[TaskManagement](https://github.com/Emre-Emiroglu/TaskManagement)**: Task scheduling and management.
+* **[DesignPatterns](https://github.com/Emre-Emiroglu/DesignPatterns)**: Reusable design pattern base types.
+* **[Helpers](https://github.com/Emre-Emiroglu/Helpers)**: Helper utilities.
+* **[ProDebug](https://github.com/Emre-Emiroglu/ProDebug)**: Debug logging tools.
 * **[VContainer](https://github.com/hadashiA/VContainer)**: Lightweight dependency injection framework.
 * **[UniTask](https://github.com/Cysharp/UniTask)**: Efficient async/await implementation for Unity.
 * **[PrimeTween](https://github.com/KyryloKuzyk/PrimeTween)**: High-performance tweening library.
 * **[AYellowpaper-SerializedDictionary](https://github.com/ayellowpaper/SerializedDictionary)**: Serializable dictionary solution.
+
+The packages from AbilitySystem to ProDebug are installed and ready to use but are not referenced by the template code yet; add their runtime assembly to `CoreGameTemplate.Runtime.asmdef` when you start using one.
+
+## 🤖 Using with AI assistants (Claude Skill)
+The project ships an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) in
+`core-game-template/.claude/skills/core-game-template/` (mirrored in `.agents/skills/` for other agents) that teaches AI
+coding assistants how this template is built: the scope hierarchy, the boot and scene flow, every signal, the
+Model/View/Mediator/Controller layers, the UI panel system, persistence, audio/settings and the project's code style.
+
+The skill contains:
+- `SKILL.md` – rules, workflow, package skill index and troubleshooting table
+- `references/architecture.md` – layout, scopes, boot flow, signal catalogue, features, UI panels, persistence, audio, helpers, editor settings, packages
+- `references/recipes.md` – step-by-step recipes (new signal, UI panel, button, persisted model, currency, sound, game-over hooks, cross-scene service, scene, widget scope, using the other packages, injected scene objects, tweens/async, starting a new game)
+- `templates/` – starting points for signals, settings, persistent models, panel views, activation/button controllers, mediators, handlers and scene scopes
+- `scripts/sync-package-skills.sh` – copies the skills shipped by every `com.emreemiroglu.*` package (their `Skills~` folders) into `.claude/skills`
+
+**Claude Code** picks the skill up automatically when you work in this repository. To also load the package skills, run
+once from `core-game-template/` after Unity has resolved the packages (the copies are git-ignored):
+
+```bash
+bash .claude/skills/core-game-template/scripts/sync-package-skills.sh
+```
+
+**Claude.ai / Claude Desktop** – zip the `core-game-template` skill folder and upload it under *Settings → Capabilities → Skills*.
+
+Then just ask, e.g. *"Add a pause panel to the game scene"*, *"Give the player 50 coins on win"*, *"Persist the best score"*
+or *"Add a Gem currency"*.
+
+## 🩹 Troubleshooting
+* **`error CS0234: The type or namespace name 'Runtime' does not exist in the namespace 'AbilitySystem'`** (or `SkillSystem`) from `Library/PackageCache`: older versions of AbilitySystem, SkillSystem, DesignPatterns and TopDownCharacterController reused the asset GUIDs of Utilities / Pool, so Unity bound their assembly references to the wrong package. Use AbilitySystem 1.2.1+, SkillSystem / DesignPatterns / TopDownCharacterController 1.1.1+ (the locked versions in `packages-lock.json`); if Unity still shows the error, close Unity, delete `Library/PackageCache` and reopen.
+* **Second Play session behaves differently**: Domain Reload is disabled (Enter Play Mode Options). Reset static fields in a `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` method.
+* **Play starts in the wrong scene**: check *Tools → CoreGameTemplate → StartupSceneLoader* and that `Bootstrap` is scene 0 in Build Settings.
 
 ## 🔄 Versioning & Updates
 The template is continuously improved with new features and optimizations. Check the [release page](https://github.com/Emre-Emiroglu/CoreGameTemplate/releases) for the latest updates.

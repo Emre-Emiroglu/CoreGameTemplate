@@ -1,0 +1,17 @@
+using UnityEngine;
+
+namespace CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area}
+{
+    [CreateAssetMenu(fileName = "{Feature}Settings", menuName = "CoreGameTemplate/{Area}/{Feature}Settings")]
+    public sealed class {Feature}Settings : ScriptableObject
+    {
+        #region Fields
+        [Header("{Feature} Settings Fields")]
+        [SerializeField] private int defaultValue;
+        #endregion
+
+        #region Getters
+        public int DefaultValue => defaultValue;
+        #endregion
+    }
+}

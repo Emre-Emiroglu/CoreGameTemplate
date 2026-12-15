@@ -1,0 +1,30 @@
+using CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area};
+using CoreGameTemplate.Runtime.Enums.CrossScene;
+using CoreGameTemplate.Runtime.Models.{Area};
+using CoreGameTemplate.Runtime.Signals.CrossScene;
+using CoreGameTemplate.Runtime.Views.{Area};
+using ModelViewMediatorController.Runtime;
+
+namespace CoreGameTemplate.Runtime.Controllers.{Area}
+{
+    public sealed class {Action}Controller : Controller<{Model}, {Settings}, {View}>
+    {
+        #region ReadonlyFields
+        private readonly SignalBus.Runtime.SignalBus _signalBus;
+        #endregion
+
+        #region Constructor
+        public {Action}Controller({Model} model, {View} view, SignalBus.Runtime.SignalBus signalBus) :
+            base(model, view) => _signalBus = signalBus;
+        #endregion
+
+        #region Executes
+        public override void Execute(params object[] parameters)
+        {
+            // Change the model / fire the flow signal here, e.g.:
+            _signalBus.Fire(new ChangeUIPanelSignal(UIPanelTypes.InGamePanel));
+            _signalBus.Fire(new PlayAudioSignal(AudioTypes.Sound, MusicTypes.BackgroundMusic, SoundTypes.UIClick));
+        }
+        #endregion
+    }
+}

@@ -1,11 +1,11 @@
 ﻿using System;
-using System.Linq;
 using CoreGameTemplate.Runtime.Controllers.CrossScene;
 using CoreGameTemplate.Runtime.Data.ScriptableObjects.CrossScene;
 using CoreGameTemplate.Runtime.Enums.CrossScene;
 using CoreGameTemplate.Runtime.Models.CrossScene;
 using CoreGameTemplate.Runtime.Signals.CrossScene;
 using ModelViewMediatorController.Runtime;
+using UnityEngine.UI;
 using VContainer.Unity;
 
 namespace CoreGameTemplate.Runtime.Views.CrossScene
@@ -43,13 +43,15 @@ namespace CoreGameTemplate.Runtime.Views.CrossScene
             {
                 _signalBus.Subscribe<RefreshCurrencyVisualSignal>(OnRefreshCurrencyVisualSignal);
                 
-                View.CurrencyButtons.Values.ToList().ForEach(x => x.onClick.AddListener(OnButtonClicked));
+                foreach (Button currencyButton in View.CurrencyButtons.Values)
+                    currencyButton.onClick.AddListener(OnButtonClicked);
             }
             else
             {
                 _signalBus.Unsubscribe<RefreshCurrencyVisualSignal>(OnRefreshCurrencyVisualSignal);
                 
-                View.CurrencyButtons.Values.ToList().ForEach(x => x.onClick.RemoveAllListeners());
+                foreach (Button currencyButton in View.CurrencyButtons.Values)
+                    currencyButton.onClick.RemoveListener(OnButtonClicked);
             }
         }
         #endregion

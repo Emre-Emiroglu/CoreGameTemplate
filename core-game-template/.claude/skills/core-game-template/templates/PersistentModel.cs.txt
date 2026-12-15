@@ -1,0 +1,65 @@
+// ---- Data/ValueObjects/{Area}/{Feature}PersistentData.cs ----
+namespace CoreGameTemplate.Runtime.Data.ValueObjects.{Area}
+{
+    public struct {Feature}PersistentData
+    {
+        #region Fields
+        public int Value;
+        #endregion
+
+        #region Constructor
+        public {Feature}PersistentData(int value) => Value = value;
+        #endregion
+    }
+}
+
+// ---- Models/{Area}/{Feature}Model.cs ----
+using System;
+using CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area};
+using CoreGameTemplate.Runtime.Data.ValueObjects.{Area};
+using ModelViewMediatorController.Runtime;
+using PersistentData.Runtime;
+
+namespace CoreGameTemplate.Runtime.Models.{Area}
+{
+    public sealed class {Feature}Model : Model<{Feature}Settings>
+    {
+        #region Fields
+        private {Feature}PersistentData _{feature}PersistentData;
+        #endregion
+
+        #region Getters
+        public {Feature}PersistentData {Feature}PersistentData => _{feature}PersistentData;
+        #endregion
+
+        #region Constructor
+        public {Feature}Model({Feature}Settings settings) : base(settings)
+        {
+            _{feature}PersistentData = new {Feature}PersistentData(settings.DefaultValue);
+
+            try
+            {
+                LoadData();
+            }
+            catch (Exception)
+            {
+                SaveData();
+            }
+        }
+        #endregion
+
+        #region Executes
+        public void SetValue(int value)
+        {
+            _{feature}PersistentData.Value = value;
+
+            SaveData();
+        }
+        // The key (field name) is the file name: renaming the field loses existing saves.
+        public override void LoadData() => _{feature}PersistentData =
+            PersistentDataServiceUtilities.Load<{Feature}PersistentData>(nameof(_{feature}PersistentData));
+        public override void SaveData() =>
+            PersistentDataServiceUtilities.Save(nameof(_{feature}PersistentData), _{feature}PersistentData);
+        #endregion
+    }
+}

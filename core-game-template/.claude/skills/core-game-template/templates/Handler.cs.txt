@@ -1,0 +1,39 @@
+using CoreGameTemplate.Runtime.Models.{Area};
+using CoreGameTemplate.Runtime.Signals.{Area};
+using CoreGameTemplate.Runtime.Temp;
+
+namespace CoreGameTemplate.Runtime.Handlers.{Area}
+{
+    public sealed class {Feature}Handler : SignalListener
+    {
+        #region ReadonlyFields
+        private readonly {Feature}Model _{feature}Model;
+        #endregion
+
+        #region Constructor
+        public {Feature}Handler(SignalBus.Runtime.SignalBus signalBus, {Feature}Model {feature}Model) : base(signalBus) =>
+            _{feature}Model = {feature}Model;
+        #endregion
+
+        #region Core
+        protected override void SetSubscriptions(bool isSubscribed)
+        {
+            if (isSubscribed)
+                SignalBus.Subscribe<{Signal}>(On{Signal});
+            else
+                SignalBus.Unsubscribe<{Signal}>(On{Signal});
+        }
+        #endregion
+
+        #region SignalReceivers
+        private void On{Signal}({Signal} signal) => Handle();
+        #endregion
+
+        #region Executes
+        private void Handle()
+        {
+            // Orchestrate: update models, fire other signals (panels, audio, scene loads).
+        }
+        #endregion
+    }
+}

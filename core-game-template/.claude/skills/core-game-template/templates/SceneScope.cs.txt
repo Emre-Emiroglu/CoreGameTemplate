@@ -1,0 +1,53 @@
+using CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area};
+using CoreGameTemplate.Runtime.Handlers.{Area};
+using CoreGameTemplate.Runtime.Models.{Area};
+using CoreGameTemplate.Runtime.Signals.{Area};
+using CoreGameTemplate.Runtime.Utilities.Extensions;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
+
+namespace CoreGameTemplate.Runtime.Scopes.{Area}
+{
+    // Put on the scene's ---SceneScopes--- object; set Parent to CrossSceneScope in the inspector.
+    public sealed class {Area}Scope : LifetimeScope
+    {
+        #region Fields
+        [Header("{Area} Scope Fields")]
+        [SerializeField] private {Area}Settings {area}Settings;
+        #endregion
+
+        #region Bindings
+        protected override void Configure(IContainerBuilder builder)
+        {
+            ModelBindings(builder);
+            ControllerBindings(builder);
+            MediationBindings(builder);
+            HandlerBindings(builder);
+        }
+        private void ModelBindings(IContainerBuilder builder)
+        {
+            builder.RegisterInstance({area}Settings).AsSelf();
+
+            builder.Register<{Area}Model>(Lifetime.Singleton).AsSelf();
+        }
+        private static void ControllerBindings(IContainerBuilder builder)
+        {
+            builder.DeclareSignal<Initialize{Area}Signal>();
+
+            // builder.RegisterEntryPoint<XPanelActivationController>().AsSelf();
+        }
+        private static void MediationBindings(IContainerBuilder builder)
+        {
+            // builder.RegisterComponentInHierarchy<XPanelView>().AsSelf();
+            // builder.RegisterEntryPoint<XPanelMediator>().AsSelf();
+        }
+        private static void HandlerBindings(IContainerBuilder builder) =>
+            builder.RegisterEntryPoint<{Area}Handler>().AsSelf();
+        #endregion
+
+        #region Cycle
+        private void Start() => Container.Resolve<SignalBus.Runtime.SignalBus>().Fire(new Initialize{Area}Signal());
+        #endregion
+    }
+}
