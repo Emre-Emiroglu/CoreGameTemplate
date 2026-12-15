@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py=$(command -v python3 || command -v python) && \"$py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/gamestudiokit/studio_hooks.py\" session-start || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py=$(command -v python3 || command -v python) && \"$py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/gamestudiokit/studio_hooks.py\" pre-write || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py=$(command -v python3 || command -v python) && \"$py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/gamestudiokit/studio_hooks.py\" post-write || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

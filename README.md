@@ -27,6 +27,10 @@ The Unity project lives in `core-game-template/`:
 * `Assets/Prefabs`: canvases, panels, the `CurrencyView` / `SettingsView` widgets and the `---ProjectScopes---` root scope prefab.
 * `.claude/skills` (mirrored in `.agents/skills`): AI agent skills (see [Using with AI assistants](#-using-with-ai-assistants-claude-skill)).
 
+At the repository root, the [GameStudioKit](https://github.com/Emre-Emiroglu/GameStudioKit) studio is installed:
+`.claude/` (agents, workflow skills, rules, hooks, templates), `.agents/skills` (mirror), `Studio/` (the studio's
+documents) and a block in `CLAUDE.md` / `AGENTS.md` (see [AI game studio](#-ai-game-studio-gamestudiokit)).
+
 ### 🧭 Scope Hierarchy
 ```
 ApplicationScope   (---ProjectScopes--- prefab, root scope, lives for the whole app)
@@ -79,6 +83,7 @@ This template uses several powerful packages (all installed through `Packages/ma
 * **[SkillSystem](https://github.com/Emre-Emiroglu/SkillSystem)**: Unlockable skills and skill trees.
 * **[TopDownCharacterController](https://github.com/Emre-Emiroglu/TopDownCharacterController)**: Modular top-down character controller (Input System).
 * **[TaskManagement](https://github.com/Emre-Emiroglu/TaskManagement)**: Task scheduling and management.
+* **[GameStudioKit](https://github.com/Emre-Emiroglu/GameStudioKit)**: Agent-based AI game studio for Claude Code (editor-only).
 * **[DesignPatterns](https://github.com/Emre-Emiroglu/DesignPatterns)**: Reusable design pattern base types.
 * **[Helpers](https://github.com/Emre-Emiroglu/Helpers)**: Helper utilities.
 * **[ProDebug](https://github.com/Emre-Emiroglu/ProDebug)**: Debug logging tools.
@@ -113,6 +118,23 @@ bash .claude/skills/core-game-template/scripts/sync-package-skills.sh
 
 Then just ask, e.g. *"Add a pause panel to the game scene"*, *"Give the player 50 coins on win"*, *"Persist the best score"*
 or *"Add a Gem currency"*.
+
+## 🎬 AI game studio (GameStudioKit)
+The template ships with the [GameStudioKit](https://github.com/Emre-Emiroglu/GameStudioKit) studio installed at the
+repository root: departments of Claude Code agents (design, engineering, art, technical art, audio, QA,
+publishing) with you as **Head of Studio**, taking a game from concept through GDD, TDD and backlog to
+development, asset generation and release. The stack profile `core-game-template` teaches the studio this
+template's architecture.
+
+1. Start Claude Code in the repository root (not in `core-game-template/`): `claude --agent producer`.
+2. Run `/studio-start` once: it fills in `Studio/head-of-studio.md` (language, testing mode, rigor, art style,
+   generation providers and budgets) with you.
+3. Then `/brainstorm` → `/gdd` → `/tdd` → `/backlog` → `/dev-task <ID>`; `/studio-status` any time.
+4. Follow progress in Unity: *Tools → GameStudioKit → Studio Dashboard*; *Sync Backlog to TaskManagement*
+   mirrors the backlog into the TaskManagement project *Studio Backlog*.
+
+The hooks in `.claude/settings.json` need Python 3. To update the studio after updating the package, run
+*Tools → GameStudioKit → Studio Setup*; files you changed are kept. See the GameStudioKit README for details.
 
 ## 🩹 Troubleshooting
 * **`error CS0234: The type or namespace name 'Runtime' does not exist in the namespace 'AbilitySystem'`** (or `SkillSystem`) from `Library/PackageCache`: older versions of AbilitySystem, SkillSystem, DesignPatterns and TopDownCharacterController reused the asset GUIDs of Utilities / Pool, so Unity bound their assembly references to the wrong package. Use AbilitySystem 1.2.1+, SkillSystem / DesignPatterns / TopDownCharacterController 1.1.1+ (the locked versions in `packages-lock.json`); if Unity still shows the error, close Unity, delete `Library/PackageCache` and reopen.
