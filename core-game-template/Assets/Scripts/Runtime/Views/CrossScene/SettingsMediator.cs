@@ -6,6 +6,7 @@ using CoreGameTemplate.Runtime.Enums.CrossScene;
 using CoreGameTemplate.Runtime.Models.CrossScene;
 using CoreGameTemplate.Runtime.Signals.CrossScene;
 using ModelViewMediatorController.Runtime;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using VContainer.Unity;
 
@@ -20,6 +21,7 @@ namespace CoreGameTemplate.Runtime.Views.CrossScene
         private readonly SettingsButtonController _settingsButtonController;
         private readonly MainButtonController _mainButtonController;
         private readonly ExitButtonController _exitButtonController;
+        private readonly Dictionary<SettingsTypes, UnityAction> _settingsButtonListeners = new();
         #endregion
         
         #region Constructor
@@ -59,7 +61,11 @@ namespace CoreGameTemplate.Runtime.Views.CrossScene
                 {
                     _settingsButtonVisualController.Execute(item.Key);
 
-                    item.Value.onClick.AddListener(() => OnSettingsButtonClicked(item.Key));
+                    SettingsTypes settingsType = item.Key;
+                    UnityAction listener = () => OnSettingsButtonClicked(settingsType);
+
+                    _settingsButtonListeners[settingsType] = listener;
+                    item.Value.onClick.AddListener(listener);
                 }
             }
             else
@@ -70,7 +76,8 @@ namespace CoreGameTemplate.Runtime.Views.CrossScene
                 View.ExitButton.onClick.RemoveListener(OnExitButtonClicked);
 
                 foreach (KeyValuePair<SettingsTypes, Button> item in View.SettingsButtons)
-                    item.Value.onClick.RemoveListener(() => OnSettingsButtonClicked(item.Key));
+                    if (_settingsButtonListeners.Remove(item.Key, out UnityAction listener))
+                        item.Value.onClick.RemoveListener(listener);
             }
         }
         #endregion

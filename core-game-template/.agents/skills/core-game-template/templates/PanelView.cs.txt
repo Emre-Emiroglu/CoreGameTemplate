@@ -1,0 +1,22 @@
+using CoreGameTemplate.Runtime.Data.ValueObjects.CrossScene;
+using ModelViewMediatorController.Runtime;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CoreGameTemplate.Runtime.Views.{Area}
+{
+    [RequireComponent(typeof(CanvasGroup))]
+    public sealed class {Panel}PanelView : View
+    {
+        #region Fields
+        [Header("{Panel} Panel View Fields")]
+        [SerializeField] private UIPanelVo uiPanelVo;
+        [SerializeField] private Button closeButton;
+        #endregion
+
+        #region Getters
+        public UIPanelVo UIPanelVo => uiPanelVo;
+        public Button CloseButton => closeButton;
+        #endregion
+    }
+}

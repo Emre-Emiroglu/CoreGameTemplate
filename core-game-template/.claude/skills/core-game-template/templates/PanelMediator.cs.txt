@@ -1,0 +1,58 @@
+using System;
+using CoreGameTemplate.Runtime.Controllers.{Area};
+using CoreGameTemplate.Runtime.Data.ScriptableObjects.{Area};
+using CoreGameTemplate.Runtime.Models.{Area};
+using CoreGameTemplate.Runtime.Signals.CrossScene;
+using ModelViewMediatorController.Runtime;
+using VContainer.Unity;
+
+namespace CoreGameTemplate.Runtime.Views.{Area}
+{
+    public sealed class {Panel}PanelMediator : Mediator<{Model}, {Settings}, {Panel}PanelView>, IInitializable,
+        IDisposable
+    {
+        #region ReadonlyFields
+        private readonly SignalBus.Runtime.SignalBus _signalBus;
+        private readonly {Panel}PanelActivationController _{panel}PanelActivationController;
+        private readonly {Action}Controller _{action}Controller;
+        #endregion
+
+        #region Constructor
+        public {Panel}PanelMediator({Model} model, {Panel}PanelView view, SignalBus.Runtime.SignalBus signalBus,
+            {Panel}PanelActivationController {panel}PanelActivationController,
+            {Action}Controller {action}Controller) : base(model, view)
+        {
+            _signalBus = signalBus;
+            _{panel}PanelActivationController = {panel}PanelActivationController;
+            _{action}Controller = {action}Controller;
+        }
+        #endregion
+
+        #region Core
+        public override void SetSubscriptions(bool isSubscribed)
+        {
+            if (isSubscribed)
+            {
+                _signalBus.Subscribe<ChangeUIPanelSignal>(OnChangeUIPanelSignal);
+
+                View.CloseButton.onClick.AddListener(OnCloseButtonClicked);
+            }
+            else
+            {
+                _signalBus.Unsubscribe<ChangeUIPanelSignal>(OnChangeUIPanelSignal);
+
+                View.CloseButton.onClick.RemoveListener(OnCloseButtonClicked);
+            }
+        }
+        #endregion
+
+        #region SignalReceivers
+        private void OnChangeUIPanelSignal(ChangeUIPanelSignal signal) =>
+            _{panel}PanelActivationController.Execute(signal.UIPanelType);
+        #endregion
+
+        #region ButtonReceivers
+        private void OnCloseButtonClicked() => _{action}Controller.Execute();
+        #endregion
+    }
+}

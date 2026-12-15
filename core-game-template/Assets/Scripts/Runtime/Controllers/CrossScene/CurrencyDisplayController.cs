@@ -4,6 +4,7 @@ using CoreGameTemplate.Runtime.Enums.CrossScene;
 using CoreGameTemplate.Runtime.Models.CrossScene;
 using CoreGameTemplate.Runtime.Views.CrossScene;
 using ModelViewMediatorController.Runtime;
+using TMPro;
 using Utilities.Runtime;
 
 namespace CoreGameTemplate.Runtime.Controllers.CrossScene
@@ -29,9 +30,12 @@ namespace CoreGameTemplate.Runtime.Controllers.CrossScene
         }
         private void RefreshCurrencyVisual(CurrencyTypes currencyType)
         {
-            int value = Model.CurrencyPersistentData.CurrencyValues[currencyType];
+            if (!View.CurrencyTexts.TryGetValue(currencyType, out TextMeshProUGUI currencyText))
+                return;
 
-            View.CurrencyTexts[currencyType].SetText(TextFormatter.FormatNumber(value));
+            Model.CurrencyPersistentData.CurrencyValues.TryGetValue(currencyType, out int value);
+
+            currencyText.SetText(TextFormatter.FormatNumber(value));
         }
         #endregion
     }

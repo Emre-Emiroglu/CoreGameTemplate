@@ -27,21 +27,27 @@ namespace CoreGameTemplate.Runtime.Models.CrossScene
             try
             {
                 LoadData();
+
+                if (AddMissingCurrencies())
+                    SaveData();
             }
             catch (Exception)
             {
+                _currencyPersistentData =
+                    new CurrencyPersistentData(new Dictionary<CurrencyTypes, int>(settings.DefaultCurrencyValues));
+
                 SaveData();
             }
         }
         #endregion
-        
+
         #region Executes
         public void ChangeCurrencyValue(CurrencyTypes currencyType, int amount, bool isSet)
         {
             Dictionary<CurrencyTypes, int> currencyValues = _currencyPersistentData.CurrencyValues;
-            
-            int lastValue = currencyValues[currencyType];
-            
+
+            currencyValues.TryGetValue(currencyType, out int lastValue);
+
             currencyValues[currencyType] = isSet ? amount : lastValue + amount;
 
             SaveData();
@@ -50,6 +56,24 @@ namespace CoreGameTemplate.Runtime.Models.CrossScene
             PersistentDataServiceUtilities.Load<CurrencyPersistentData>(nameof(_currencyPersistentData));
         public override void SaveData() =>
             PersistentDataServiceUtilities.Save(nameof(_currencyPersistentData), _currencyPersistentData);
+        /// <summary>
+        /// Adds currency types that exist in <see cref="CurrencySettings"/> but not in an older save file
+        /// (e.g. after a new <see cref="CurrencyTypes"/> value was added). Returns true if anything was added.
+        /// </summary>
+        private bool AddMissingCurrencies()
+        {
+            Dictionary<CurrencyTypes, int> currencyValues = _currencyPersistentData.CurrencyValues;
+
+            if (currencyValues == null)
+                throw new InvalidOperationException("Saved currency data has no values.");
+
+            bool isChanged = false;
+
+            foreach (KeyValuePair<CurrencyTypes, int> defaultValue in Settings.DefaultCurrencyValues)
+                isChanged |= currencyValues.TryAdd(defaultValue.Key, defaultValue.Value);
+
+            return isChanged;
+        }
         #endregion
     }
 }

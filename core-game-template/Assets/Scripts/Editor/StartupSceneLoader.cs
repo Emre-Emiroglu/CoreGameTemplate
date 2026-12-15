@@ -21,7 +21,8 @@ namespace CoreGameTemplate.Editor
         #endregion
 
         #region Getters
-        private static string StartupScene => EditorBuildSettings.scenes[0].path;
+        private static string StartupScene =>
+            EditorBuildSettings.scenes.Length > 0 ? EditorBuildSettings.scenes[0].path : string.Empty;
         #endregion
 
         #region Props
@@ -82,13 +83,11 @@ namespace CoreGameTemplate.Editor
 
                     if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                     {
-                        if (!string.IsNullOrEmpty(StartupScene) && System.Array.Exists(EditorBuildSettings.scenes,
-                                scene => scene.path == StartupScene)) 
+                        if (!string.IsNullOrEmpty(StartupScene))
                         {
                             Scene activeScene = SceneManager.GetActiveScene();
 
-                            _restartingToSwitchedScene = activeScene.path == string.Empty ||
-                                                         !StartupScene.Contains(activeScene.path);
+                            _restartingToSwitchedScene = activeScene.path != StartupScene;
 
                             if (_restartingToSwitchedScene)
                             {
@@ -107,7 +106,9 @@ namespace CoreGameTemplate.Editor
                 }
                 case PlayModeStateChange.EnteredEditMode:
                 {
-                    if (!string.IsNullOrEmpty(PreviousScene))
+                    if (!string.IsNullOrEmpty(PreviousScene) &&
+                        AssetDatabase.LoadAssetAtPath<SceneAsset>(PreviousScene) &&
+                        SceneManager.GetActiveScene().path != PreviousScene)
                         EditorSceneManager.OpenScene(PreviousScene);
                     break;
                 }

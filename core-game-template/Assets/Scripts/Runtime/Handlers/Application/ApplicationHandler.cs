@@ -1,8 +1,10 @@
 ﻿using CoreGameTemplate.Runtime.Models.Application;
 using CoreGameTemplate.Runtime.Signals.Application;
 using CoreGameTemplate.Runtime.Temp;
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace CoreGameTemplate.Runtime.Handlers.Application
 {
