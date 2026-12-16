@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-## [1.2.0] - 2026-12-15
+## [1.2.0] - 2026-12-16
 
 ### Added
 - GameStudioKit package (`com.emreemiroglu.gamestudiokit`) and its studio installed at the repository root: `.claude/agents`, `.claude/skills` (workflow skills), `.claude/rules`, `.claude/hooks`, `.claude/gamestudiokit` (templates, stack profiles, providers, install manifest), `.claude/settings.json` (studio hooks), `.agents/skills` mirror, `AGENTS.md`, and the `Studio/` documents with the Unity project prefilled in `Studio/head-of-studio.md`
