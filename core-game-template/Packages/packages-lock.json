@@ -21,6 +21,13 @@
       "dependencies": {},
       "hash": "4cee29568ad78f6d7fb5ca7f461485061ed9a79b"
     },
+    "com.emreemiroglu.gamestudiokit": {
+      "version": "https://github.com/Emre-Emiroglu/GameStudioKit.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "d5a26fbc2f4d5f2de9b5df661e9890ba641ff2ab"
+    },
     "com.emreemiroglu.helpers": {
       "version": "https://github.com/Emre-Emiroglu/Helpers.git",
       "depth": 0,
