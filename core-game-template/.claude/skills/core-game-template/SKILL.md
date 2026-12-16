@@ -158,6 +158,7 @@ core-game-template/Library/PackageCache/com.emreemiroglu.<package>@<hash>/Skills
 |---|---|
 | abilitysystem | `unity-ability-system` |
 | designpatterns | `unity-design-patterns` |
+| gamestudiokit | `unity-game-studio-kit` |
 | helpers | `unity-helpers` |
 | modelviewmediatorcontroller | `unity-model-view-mediator-controller` |
 | persistentdata | `unity-persistent-data` |

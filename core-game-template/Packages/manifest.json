@@ -3,6 +3,7 @@
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
     "com.emreemiroglu.abilitysystem": "https://github.com/Emre-Emiroglu/AbilitySystem.git",
     "com.emreemiroglu.designpatterns": "https://github.com/Emre-Emiroglu/DesignPatterns.git",
+    "com.emreemiroglu.gamestudiokit": "https://github.com/Emre-Emiroglu/GameStudioKit.git",
     "com.emreemiroglu.helpers": "https://github.com/Emre-Emiroglu/Helpers.git",
     "com.emreemiroglu.modelviewmediatorcontroller": "https://github.com/Emre-Emiroglu/ModelViewMediatorController.git",
     "com.emreemiroglu.persistentdata": "https://github.com/Emre-Emiroglu/PersistentData.git",
